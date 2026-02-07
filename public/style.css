@@ -32,7 +32,9 @@ html {
 }
 
 /* Optimize for mobile input */
-input, textarea, button {
+input,
+textarea,
+button {
     -webkit-appearance: none;
     -moz-appearance: none;
     appearance: none;
@@ -40,7 +42,10 @@ input, textarea, button {
 }
 
 /* Disable text selection on UI elements */
-.header-btn, .quick-reply-btn, .profile-btn, .reaction-btn {
+.header-btn,
+.quick-reply-btn,
+.profile-btn,
+.reaction-btn {
     user-select: none;
     -webkit-user-select: none;
 }
@@ -68,7 +73,8 @@ body.reduce-motion *::after {
 }
 
 /* Input optimization */
-input, textarea {
+input,
+textarea {
     -webkit-user-select: text;
     user-select: text;
 }
@@ -324,13 +330,13 @@ body::before {
     border-color: #6495ed;
 }
 
-.khushi-theme {
+.roshini-theme {
     background: rgba(255, 105, 180, 0.2);
     /* Hot Pink tint */
     box-shadow: 0 4px 15px rgba(255, 105, 180, 0.2);
 }
 
-.khushi-theme:hover {
+.roshini-theme:hover {
     background: rgba(255, 105, 180, 0.4);
     transform: translateY(-5px) scale(1.05);
     box-shadow: 0 10px 25px rgba(255, 105, 180, 0.4);
@@ -1189,7 +1195,8 @@ body.typing .blob {
 .input-area input[type="text"] {
     flex: 1;
     padding: 8px 5px;
-    font-size: 16px; /* Prevents zoom on iOS */
+    font-size: 16px;
+    /* Prevents zoom on iOS */
     border: none;
     background: transparent;
     outline: none;
@@ -1337,6 +1344,7 @@ body.typing .blob {
         opacity: 0;
         transform: translateX(-50%) translateY(20px);
     }
+
     to {
         opacity: 1;
         transform: translateX(-50%) translateY(0);
@@ -1345,7 +1353,9 @@ body.typing .blob {
 
 /* Mobile Responsive */
 @media (max-width: 600px) {
-    .login-box, .pin-box {
+
+    .login-box,
+    .pin-box {
         width: 95%;
         padding: 2rem;
     }
@@ -1384,7 +1394,8 @@ body.typing .blob {
         font-size: 1.2rem;
     }
 
-    #mic-btn, #image-btn {
+    #mic-btn,
+    #image-btn {
         width: 30px;
         height: 35px;
         font-size: 1.1rem;
@@ -1414,24 +1425,24 @@ body.typing .blob {
         left: 5px;
         right: 5px;
     }
-    
+
     /* Optimize for mobile keyboard */
     body.keyboard-open #chat-container {
         height: 100vh;
         height: -webkit-fill-available;
     }
-    
+
     body.keyboard-open .input-area {
         position: sticky;
         bottom: 0;
         z-index: 100;
     }
-    
+
     /* Disable complex effects on mobile for performance */
     .blob {
         animation-duration: 30s;
     }
-    
+
     .firefly {
         display: none;
     }

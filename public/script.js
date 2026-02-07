@@ -4,7 +4,7 @@ const socket = io();
 const loginOverlay = document.getElementById('login-overlay');
 const pinOverlay = document.getElementById('pin-overlay');
 const btnUtpal = document.getElementById('btn-utpal');
-const btnKhushi = document.getElementById('btn-khushi');
+const btnRoshini = document.getElementById('btn-roshini');
 const chatContainer = document.getElementById('chat-container');
 const messageInput = document.getElementById('message-input');
 const sendBtn = document.getElementById('send-btn');
@@ -167,7 +167,7 @@ pinDigits.forEach((digit, index) => {
             pinDigits[index + 1].focus();
         }
     });
-    
+
     digit.addEventListener('keydown', (e) => {
         if (e.key === 'Backspace' && !e.target.value && index > 0) {
             pinDigits[index - 1].focus();
@@ -197,7 +197,7 @@ pinSetupDigits.forEach((digit, index) => {
             pinSetupDigits[index + 1].focus();
         }
     });
-    
+
     digit.addEventListener('keydown', (e) => {
         if (e.key === 'Backspace' && !e.target.value && index > 0) {
             pinSetupDigits[index - 1].focus();
@@ -222,13 +222,13 @@ function resetSessionTimer() {
     clearTimeout(sessionActivityTimer);
     clearTimeout(sessionWarningTimer);
     timeoutWarning.classList.add('hidden');
-    
+
     sessionWarningTimer = setTimeout(() => {
         if (username) {
             timeoutWarning.classList.remove('hidden');
         }
     }, SESSION_WARNING);
-    
+
     sessionActivityTimer = setTimeout(() => {
         if (username) {
             logout();
@@ -261,29 +261,29 @@ document.addEventListener('touchstart', resetSessionTimer);
 function loginAs(name) {
     if (name) {
         username = name;
-        
+
         if (checkPinRequired()) {
             return;
         }
-        
+
         loginOverlay.style.opacity = '0';
-        
+
         if ('Notification' in window && Notification.permission !== 'granted' && settings.notificationsEnabled) {
             Notification.requestPermission();
         }
-        
+
         // Notify server
         socket.emit('user login', username);
-        
+
         // Load messages with pagination
         socket.emit('load history', { limit: 50, offset: 0 });
-        
+
         // Load drafts
         loadDrafts();
-        
+
         // Start session timer
         resetSessionTimer();
-        
+
         setTimeout(() => {
             loginOverlay.classList.add('hidden');
             chatContainer.classList.remove('hidden');
@@ -295,7 +295,7 @@ function loginAs(name) {
 }
 
 btnUtpal.addEventListener('click', () => loginAs('Utpal'));
-btnKhushi.addEventListener('click', () => loginAs('Khushi'));
+btnRoshini.addEventListener('click', () => loginAs('Roshini'));
 
 // Draft Messages
 function loadDrafts() {
@@ -337,13 +337,13 @@ messageInput.addEventListener('input', (e) => {
             saveCurrentDraft();
         }, 500);
     });
-    
+
     // Add typing class to disable heavy animations
     if (!isTyping) {
         isTyping = true;
         document.body.classList.add('typing');
     }
-    
+
     // Clear typing class after input stops
     clearTimeout(window.typingClassTimeout);
     window.typingClassTimeout = setTimeout(() => {
@@ -412,7 +412,7 @@ function addSwipeListener(messageElement, msgData) {
     messageElement.addEventListener('dblclick', () => {
         toggleStarMessage(msgData);
     });
-    
+
     // Long press for reactions
     let longPressTimer;
     messageElement.addEventListener('mousedown', (e) => {
@@ -420,21 +420,21 @@ function addSwipeListener(messageElement, msgData) {
             showReactionPicker(e, msgData);
         }, 500);
     });
-    
+
     messageElement.addEventListener('mouseup', () => {
         clearTimeout(longPressTimer);
     });
-    
+
     messageElement.addEventListener('mouseleave', () => {
         clearTimeout(longPressTimer);
     });
-    
+
     messageElement.addEventListener('touchstart', (e) => {
         longPressTimer = setTimeout(() => {
             showReactionPicker(e.touches[0], msgData);
         }, 500);
     });
-    
+
     messageElement.addEventListener('touchend', () => {
         clearTimeout(longPressTimer);
     });
@@ -462,7 +462,7 @@ cancelReplyBtn.addEventListener('click', clearReply);
 // Star Messages
 function toggleStarMessage(msgData) {
     if (!msgData.id) return;
-    
+
     socket.emit('toggle star', {
         messageId: msgData.id,
         user: username
@@ -483,7 +483,7 @@ socket.on('star toggled', (data) => {
             }
         }
     }
-    
+
     // Show notification
     if (data.starred) {
         showToast('Added to Special Moments ⭐');
@@ -515,7 +515,7 @@ socket.on('starred messages', (messages) => {
 // Reaction Picker
 function showReactionPicker(e, msgData) {
     if (!msgData.id) return;
-    
+
     selectedMessageForReaction = msgData.id;
     const rect = e.target.getBoundingClientRect();
     reactionPicker.style.left = `${rect.left}px`;
@@ -559,9 +559,9 @@ function updateReactions(messageEl, reactions) {
         reactionsContainer.className = 'message-reactions';
         messageEl.appendChild(reactionsContainer);
     }
-    
+
     reactionsContainer.innerHTML = '';
-    
+
     for (const [emoji, users] of Object.entries(reactions)) {
         const reactionEl = document.createElement('div');
         reactionEl.className = 'reaction';
@@ -618,7 +618,7 @@ function sendMessage(textOverride = null) {
             reactions: {},
             starredBy: []
         };
-        
+
         socket.emit('chat message', messageData);
 
         if (!textOverride) {
@@ -645,16 +645,16 @@ imageBtn.addEventListener('click', () => {
 imageInput.addEventListener('change', async (e) => {
     const file = e.target.files[0];
     if (!file || !username) return;
-    
+
     const formData = new FormData();
     formData.append('image', file);
-    
+
     try {
         const response = await fetch('/upload', {
             method: 'POST',
             body: formData
         });
-        
+
         const data = await response.json();
         if (data.url) {
             const messageData = {
@@ -669,7 +669,7 @@ imageInput.addEventListener('change', async (e) => {
                 reactions: {},
                 starredBy: []
             };
-            
+
             socket.emit('chat message', messageData);
             clearReply();
         }
@@ -677,7 +677,7 @@ imageInput.addEventListener('change', async (e) => {
         console.error('Error uploading image:', err);
         showToast('Failed to upload image 😢');
     }
-    
+
     imageInput.value = '';
 });
 
@@ -902,7 +902,7 @@ function showToast(message) {
     `;
     toast.textContent = message;
     document.body.appendChild(toast);
-    
+
     setTimeout(() => {
         toast.style.opacity = '0';
         setTimeout(() => toast.remove(), 300);
@@ -914,7 +914,7 @@ socket.on('load history', (data) => {
     storedMessages = data.messages;
     hasMoreMessages = data.hasMore;
     currentOffset = 0;
-    
+
     if (username) {
         renderMessages();
         if (hasMoreMessages) {
@@ -936,21 +936,21 @@ socket.on('chat message', (msg) => {
     if (isNewMessage) {
         storedMessages.push(msg);
     }
-    
+
     if (username) {
         appendMessage(msg);
         scrollToBottom();
 
         if (msg.user !== username) {
             playSound('sound-notification');
-            
+
             if ('Notification' in window && Notification.permission === 'granted' && settings.notificationsEnabled) {
                 new Notification(`${msg.user} ❤️`, {
                     body: msg.type === 'text' ? msg.text : `Sent a ${msg.type} message`,
                     silent: false
                 });
             }
-            
+
             // Mark as read if chat is visible
             if (msg.id) {
                 socket.emit('message read', {
@@ -978,14 +978,14 @@ socket.on('message read receipt', (data) => {
 
 function renderMessages() {
     messagesArea.innerHTML = '';
-    
+
     if (hasMoreMessages) {
         loadMoreDiv.classList.remove('hidden');
         messagesArea.appendChild(loadMoreDiv);
     }
-    
+
     let lastDate = null;
-    
+
     storedMessages.forEach(msg => {
         const msgDate = new Date(msg.timestamp).toDateString();
         if (msgDate !== lastDate) {
@@ -994,7 +994,7 @@ function renderMessages() {
         }
         appendMessage(msg, false);
     });
-    
+
     scrollToBottom();
 }
 
@@ -1005,14 +1005,14 @@ function appendDateSeparator(dateStr) {
     const today = new Date();
     const yesterday = new Date(today);
     yesterday.setDate(yesterday.getDate() - 1);
-    
+
     let label = dateStr;
     if (date.toDateString() === today.toDateString()) {
         label = 'Today';
     } else if (date.toDateString() === yesterday.toDateString()) {
         label = 'Yesterday';
     }
-    
+
     separator.innerHTML = `<span>${label}</span>`;
     messagesArea.appendChild(separator);
 }
@@ -1027,7 +1027,7 @@ function appendMessage(msg, animate = true) {
         }
         return;
     }
-    
+
     const messageEl = createMessageElement(msg, animate);
     messagesArea.appendChild(messageEl);
 }
@@ -1049,7 +1049,7 @@ function createMessageElement(msg, animate = true) {
 
     if (msg.user === 'Utpal') messageDiv.classList.add('msg-utpal');
     if (msg.user === 'Khushi') messageDiv.classList.add('msg-khushi');
-    
+
     if (msg.id) {
         messageDiv.setAttribute('data-message-id', msg.id);
     }
@@ -1093,25 +1093,25 @@ function createMessageElement(msg, animate = true) {
 
     // Timestamp
     const timeStr = new Date(msg.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-    
+
     // Read receipt
     const readBy = msg.readBy || [];
     const otherUser = isMyMessage ? (username === 'Utpal' ? 'Khushi' : 'Utpal') : null;
     const isRead = otherUser && readBy.includes(otherUser);
     const receiptStr = isMyMessage ? `<span class="read-receipt ${isRead ? 'read' : ''}">${isRead ? '✓✓' : '✓'}</span>` : '';
-    
+
     contentHtml += `<div class="message-timestamp">${timeStr} ${receiptStr}</div>`;
 
     messageDiv.innerHTML = contentHtml;
-    
+
     // Add reactions if any
     if (msg.reactions && Object.keys(msg.reactions).length > 0) {
         updateReactions(messageDiv, msg.reactions);
     }
-    
+
     // Add swipe listener
     addSwipeListener(messageDiv, msg);
-    
+
     // Image click to enlarge
     if (msg.type === 'image') {
         const img = messageDiv.querySelector('.message-image');
@@ -1121,7 +1121,7 @@ function createMessageElement(msg, animate = true) {
             });
         }
     }
-    
+
     return messageDiv;
 }
 
@@ -1200,7 +1200,7 @@ function initFireflies() {
     const blobsContainer = document.querySelector('.background-blobs');
     const isMobile = window.matchMedia('(pointer: coarse)').matches;
     const fireflyCount = isMobile ? 8 : 15; // Fewer on mobile
-    
+
     for (let i = 0; i < fireflyCount; i++) {
         const firefly = document.createElement('div');
         firefly.classList.add('firefly');
@@ -1250,7 +1250,7 @@ messageInput.addEventListener('input', () => {
         socket.emit('typing', username);
         lastTypingEmit = now;
     }
-    
+
     clearTimeout(typingTimeout);
     typingTimeout = setTimeout(() => {
         socket.emit('stop typing');
@@ -1303,7 +1303,7 @@ setInterval(() => {
     if (username) {
         fetch('/api/online-status')
             .then(res => res.json())
-            .catch(() => {});
+            .catch(() => { });
     }
 }, 30000); // Every 30 seconds
 
@@ -1348,7 +1348,7 @@ if ('visualViewport' in window) {
 messageInput.addEventListener('focus', () => {
     // Disable heavy animations temporarily
     document.body.classList.add('keyboard-open');
-    
+
     // Smooth scroll after keyboard opens
     setTimeout(() => {
         scrollToBottom();
@@ -1360,9 +1360,9 @@ messageInput.addEventListener('blur', () => {
 });
 
 // Passive event listeners for better scroll performance
-document.addEventListener('touchstart', () => {}, { passive: true });
-document.addEventListener('touchmove', () => {}, { passive: true });
-document.addEventListener('scroll', () => {}, { passive: true });
+document.addEventListener('touchstart', () => { }, { passive: true });
+document.addEventListener('touchmove', () => { }, { passive: true });
+document.addEventListener('scroll', () => { }, { passive: true });
 
 // Reduce motion preference support
 if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
